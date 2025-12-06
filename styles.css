@@ -842,6 +842,145 @@ code {
     }
 }
 
+/* =========================================
+   DESAFÍO NIVEL 2: EL SEMÁFORO
+   ========================================= */
+
+/* Contenedor para centrar el semáforo */
+.semaforo-container {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Fondo oscuro para simular el poste del semáforo */
+    background: #2d3436;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* La luz del semáforo (círculo que cambia de color) */
+.semaforo-luz {
+    /* Hacemos un círculo perfecto */
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+
+    /* Color inicial: ROJO (Estado de arranque) */
+    background: #e74c3c;
+
+    /* Sombra que simula el "brillo" de la luz encendida */
+    /* Esta sombra también cambiará de color junto con el fondo */
+    box-shadow: 0 0 30px rgba(231, 76, 60, 0.8);
+
+    /* AQUÍ LLAMAMOS A LA ANIMACIÓN QUE DEFINIMOS ABAJO */
+    /* Sintaxis: nombre | duración | timing-function | repetición */
+    animation: semaforo 6s linear infinite;
+
+    /* Borde blanco para darle más definición visual */
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   PASO 1: DEFINIR EL GUION (@keyframes)
+   ========================================= */
+
+/* Este es el "guion" que le dice al navegador qué hacer en cada momento */
+/* Nombre de la animación: "semaforo" (puede ser cualquier nombre) */
+@keyframes semaforo {
+
+    /* ========== FASE ROJA (0% - 33%) ========== */
+
+    /* 0%: Inicio del ciclo - LUZ ROJA */
+    0% {
+        background: #e74c3c;  /* Rojo intenso */
+        box-shadow: 0 0 30px rgba(231, 76, 60, 0.8);  /* Resplandor rojo */
+    }
+
+    /* 33%: Final de la fase roja - SIGUE ROJA */
+    /* El navegador mantiene el color rojo desde 0% hasta 33% */
+    33% {
+        background: #e74c3c;  /* Mismo rojo */
+        box-shadow: 0 0 30px rgba(231, 76, 60, 0.8);
+    }
+
+    /* ========== TRANSICIÓN AUTOMÁTICA ========== */
+    /* Entre 33% y el siguiente keyframe (33.01%), el navegador
+       hace una INTERPOLACIÓN automática de rojo a amarillo */
+
+
+    /* ========== FASE AMARILLA (33% - 66%) ========== */
+
+    /* 33.01%: Comienza la fase amarilla (inmediatamente después del 33%) */
+    /* NOTA: En la práctica, ponemos 33% aquí abajo y CSS entiende que es
+       el SIGUIENTE 33%, no el anterior. Por eso parece repetido. */
+
+    /* 66%: Final de la fase amarilla - LUZ AMARILLA */
+    66% {
+        background: #f39c12;  /* Amarillo/Naranja */
+        box-shadow: 0 0 30px rgba(243, 156, 18, 0.8);  /* Resplandor amarillo */
+    }
+
+
+    /* ========== FASE VERDE (66% - 100%) ========== */
+
+    /* 100%: Final del ciclo - LUZ VERDE */
+    /* Después de llegar al 100%, la animación REINICIA desde 0% */
+    /* porque usamos "infinite" en la propiedad animation */
+    100% {
+        background: #2ecc71;  /* Verde brillante */
+        box-shadow: 0 0 30px rgba(46, 204, 113, 0.8);  /* Resplandor verde */
+    }
+}
+
+/* =========================================
+   EXPERIMENTO: ¿Qué pasa sin el paso intermedio?
+   ========================================= */
+
+/* Si quitáramos el keyframe del 66% (fase amarilla), pasaría esto:
+
+   @keyframes semaforo-sin-amarillo {
+       0%   { background: red; }      // Rojo
+       100% { background: green; }    // Verde
+   }
+
+   RESULTADO: El navegador haría una TRANSICIÓN GRADUAL directa
+   de rojo a verde durante TODO el tiempo (6 segundos completos).
+
+   Verías pasar por TODOS los colores intermedios:
+   Rojo → Naranja → Amarillo → Verde-amarillento → Verde
+
+   ¡Es como un arcoíris! Porque CSS interpola (calcula automáticamente)
+   todos los valores entre el color inicial y final.
+
+   CON los 3 pasos (0%, 33%, 66%, 100%):
+   - El color se MANTIENE fijo en cada fase
+   - Solo cambia RÁPIDO entre las transiciones
+
+   Esto demuestra que los keyframes actúan como "puntos de control"
+   y el navegador dibuja la ruta más corta entre ellos.
+*/
+
+/* =========================================
+   PREGUNTA EXTRA: ¿Por qué usamos "linear"?
+   ========================================= */
+
+/* En la propiedad animation usamos:
+   animation: semaforo 6s linear infinite;
+
+   El "linear" significa que la velocidad de cambio es CONSTANTE.
+
+   Si usáramos "ease-in-out", los cambios de color serían más
+   LENTOS al principio y al final, y RÁPIDOS en el medio.
+
+   Para un semáforo real, queremos cambios precisos y uniformes,
+   por eso "linear" es la mejor opción.
+
+   PRUEBA ESTO: Cambia "linear" por "ease-in-out" y observa
+   cómo los colores "dudan" antes de cambiar. ¡No parece un semáforo real!
+*/
+
 /* Footer */
 footer {
     text-align: center;

@@ -464,6 +464,31 @@ button {
                 </div>
             </article>
 
+            <!-- DESAFÍO NIVEL 2: EL SEMÁFORO -->
+            <article class="demo-card">
+                <div class="card-visual">
+                    <div class="semaforo-container">
+                        <!-- Este div representa la luz del semáforo -->
+                        <!-- Cambiará de Rojo → Amarillo → Verde automáticamente -->
+                        <div class="semaforo-luz"></div>
+                    </div>
+                    <p class="interaction-hint">🚦 El semáforo cambia automáticamente (sin interacción)</p>
+                </div>
+                <div class="card-content">
+                    <h3>🚦 Desafío Nivel 2: El Semáforo</h3>
+                    <p>Animación cíclica automática que demuestra cómo el navegador interpola colores en diferentes momentos.</p>
+
+                    <div class="code-wrapper">
+                        <pre><code>/* Mira el CSS para ver la implementación completa con comentarios */
+@keyframes semaforo {
+  0% - 33%   → ROJO
+  33% - 66%  → AMARILLO
+  66% - 100% → VERDE
+}</code></pre>
+                    </div>
+                </div>
+            </article>
+
         </section>
 
     </main>
